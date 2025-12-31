@@ -1,0 +1,39 @@
+<mvc:View controllerName="userorder.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+    <Page id="page" title="{i18n>title}">
+    <content>
+      <VBox id="_IDGenVBox" class="loginForm" fitContainer="true" >
+    		<form:SimpleForm id="_IDGenSimpleForm"
+          
+		editable="true"
+		title="Login"  layout="ResponsiveGridLayout">
+  
+  
+    
+    <Label id="_IDGenLabel1" text="Email" labelFor="emailInput" />
+		<Input
+			id="emailInput"
+            value="{/login/email}"
+			type="Email"
+            
+			placeholder="Enter email" />
+
+ 
+    <Label id="_IDGenLabel" text="Password" labelFor="passwordInput" />
+		<Input
+			id="passwordInput"
+            value="{/login/password}"
+			type="Password"
+           
+			placeholder="Enter password" />
+
+    <Button id="loginBtn" text="Login" press="submitFn"  type="Emphasized"/>
+    
+  
+    </form:SimpleForm>
+    </VBox>
+    </content>
+    </Page>
+</mvc:View>

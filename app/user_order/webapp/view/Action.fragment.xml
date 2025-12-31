@@ -1,0 +1,30 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Dialog
+    id="deletePODialog"
+    title="Confirm Delete"
+    type="Message"
+    >
+
+    <content>
+      <Text text="Do you really want to delete the Purchase Order?" />
+    </content>
+
+    <beginButton>
+      <Button
+        text="OK"
+        type="Emphasized"
+        press="onConfirmDelete" />
+    </beginButton>
+
+    <endButton>
+      <Button
+        text="Cancel"
+        press="onCloseDeleteDialog" />
+    </endButton>
+
+  </Dialog>
+
+</core:FragmentDefinition>

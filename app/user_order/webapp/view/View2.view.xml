@@ -1,0 +1,250 @@
+<mvc:View controllerName="userorder.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+
+    >
+    <Page id="page2" title="{i18n>title}"
+    showNavButton="true" navButtonPress="onNavBack"
+    >
+    		<tnt:ToolHeader id="shellLikeToolHeader" class="sapUiTinyMargin">
+			<Button icon="sap-icon://menu2" type="Transparent" tooltip="Menu" press=".onCollapseExpandPress">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="NeverOverflow"/>
+				</layoutData>
+			</Button>
+			
+			
+			<Text text="User DashBoard" wrapping="false" id="secondTitle">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="Disappear"/>
+				</layoutData>
+			</Text>
+			<ToolbarSpacer />
+			
+			
+			
+			
+			
+			<Avatar src="test-resources/sap/tnt/images/Woman_avatar_01.png" displaySize="XS" press=".onAvatarPressed" tooltip="Profile">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="NeverOverflow"/>
+				</layoutData>
+			</Avatar>
+		</tnt:ToolHeader>
+<HBox >
+	<VBox>
+        <tnt:SideNavigation id="sideNavigation" selectedKey="walked" expanded="true">
+			<tnt:NavigationList selectedKey="user">
+				<tnt:NavigationListItem text="User" key="user" icon="sap-icon://home" press="changeView" />
+                <tnt:NavigationListItem text="Create Purchase Order"  visible="{= !${auth>/isApprover} }"
+ icon="sap-icon://create" press="changeView"/>
+				<tnt:NavigationListItem text="Created Purchase Order" visible="{= !${auth>/isApprover} }"
+ icon="sap-icon://document-text"  press="changeView"/>
+ <tnt:NavigationListItem  text="Pending Purchase Orders" visible="{auth>/isApprover}" icon="sap-icon://activities" press="changeView"/>
+			
+                <tnt:NavigationListItem text="Approved/Rejected Purchase Order" icon="sap-icon://document-text"  press="changeView"/>
+				
+				
+			</tnt:NavigationList>
+			
+		</tnt:SideNavigation>
+		</VBox>
+		<VBox class="sapUiSmallMargin">
+
+  <Panel id="userInfo" headerText="User Information">
+
+    <!-- ADMIN: LIST OF USERS -->
+    <List
+      visible="{auth>/isAdmin}"
+      items="{users>/users}">
+      <StandardListItem
+        title="{users>username}"
+        description="{users>emailId}" />
+    </List>
+
+    <!-- NON-ADMIN: SINGLE USER INFO -->
+    <VBox visible="{= !${auth>/isAdmin} }">
+      <Text text="Username: {users>/me/username}" />
+      <Text text="Email: {users>/me/emailId}" />
+      <Text text="Role ID: {users>/me/role_ID}" />
+    </VBox>
+
+  </Panel>
+
+<!-- ===============Create/Edit Purchase order -->
+
+  <Panel id="createPos" headerText="Create POs">
+  <form:SimpleForm
+  id="PurchaseOrderForm"
+  editable="true"
+  title="Create Purchase Order"
+  layout="ResponsiveGridLayout"
+  xmlns="sap.m"
+  xmlns:form="sap.ui.layout.form">
+
+  <!-- Product Name -->
+  <Label text="Product Name" />
+  <Input
+    value="{po>/name}"
+    placeholder="Enter product name"
+    required="true" />
+
+  <!-- Product Description -->
+  <Label text="Description" />
+  <TextArea
+    value="{po>/description}"
+    placeholder="Enter description"
+    rows="3" />
+
+  <!-- Status (Read Only – Backend controlled) -->
+  <Label text="Status" />
+  <Input
+    value="Pending"
+    editable="false" />
+
+  <!-- Submit Button -->
+  <Button
+    text="{= ${po>/ID} ? 'Update Purchase Order' : 'Create Purchase Order' }"
+    type="Emphasized"
+
+    press="onSavePO" />
+
+</form:SimpleForm>
+
+  </Panel>
+
+  <Panel id="Nothing" headerText="Nothing">
+  <Text text="You have not selected anything"/>
+  </Panel>
+
+  <!-- ============================created purchase order listing========-->
+<Panel id="PurchaseOrder" headerText="Your Purchase Order">
+<!-- <List
+  items="{poList>/orders}"
+  headerText="Purchase Orders"> -->
+
+  <!-- <StandardListItem
+    title="{poList>name}"
+    description="{poList>description}"
+    info="{poList>status}"
+    infoState="{= ${poList>status} === 'approved' ? 'Success' : 'Warning' }" /> -->
+<Table items="{
+    path:'poList>/orders',
+     sorter : {
+            path : 'poList>name' 
+         }
+
+}" >
+  <columns>
+    <Column><Text text="Name"/></Column>
+    <Column><Text text="Description"/></Column>
+    <Column><Text text="Status"/></Column>
+    <Column ></Column>
+  </columns>
+
+  <items>
+    <ColumnListItem>
+      <cells>
+        <Text text="{poList>name}" />
+        <Text text="{poList>description}" />
+        <ObjectStatus text="{poList>status}" state="{
+          path:'poList>status',
+          formatter:'.formatter.statusText'
+          }"
+          />
+           <Button icon="sap-icon://overflow" press="showMenuFragment" id="deleteButton"/>
+      </cells>
+    </ColumnListItem>
+  </items>
+</Table>
+<!-- </List> -->
+
+</Panel>
+<!-- =============================Pending Pos===============-->
+<Panel id="PendingPos">
+<Table items="{poList>/orders}" id="PendingPosTable">
+<headerToolbar>
+               <Toolbar>
+                  <Label id="tableHeader2" text="Created Products"/>
+                  <ToolbarSpacer />
+                  <SearchField id="searchField2" width="auto" search=".onFilterPosCreated" />
+               </Toolbar>
+            </headerToolbar>
+  <columns>
+    <Column><Text text="Name"/></Column>
+    <Column><Text text="Description"/></Column>
+    <Column><Text text="Status"/></Column>
+	<Column ><Text text="Action"></Text></Column>
+  </columns>
+
+  <items>
+    <ColumnListItem>
+      <cells>
+        <Text text="{poList>name}" />
+        <Text text="{poList>description}" />
+        <ObjectStatus text="{poList>status}" state="Information"/>
+		<MenuButton icon="sap-icon://overflow">
+			<menu>
+				<Menu>
+					
+					<MenuItem text="Approve" icon="sap-icon://accept" press="ActionOnPos" />
+					<MenuItem text="Reject" icon="sap-icon://decline" press="ActionOnPos" />
+				</Menu>
+			</menu>
+		</MenuButton>
+      </cells>
+    </ColumnListItem>
+  </items>
+</Table>
+</Panel>
+
+<!-- =========================Approve or rejcted Table=================-->
+
+<Panel id="ApproveOrRejctedPos">
+<Table items="{poList>/approveOrrejcted}" id="ApproveOrRejectedTable">
+  <headerToolbar>
+               <Toolbar>
+                  <Label id="tableHeader" text="Approve/Rejected Products"/>
+                  <ToolbarSpacer />
+                  <SearchField id="searchField" width="auto" search=".onFilterPos" />
+               </Toolbar>
+            </headerToolbar>
+  <columns>
+    <Column><Text text="Name"/></Column>
+    <Column><Text text="Description"/></Column>
+    <Column><Text text="Status"/></Column>
+    <Column ></Column>
+  </columns>
+
+  <items>
+    <ColumnListItem>
+      <cells>
+        <Text text="{poList>name}" />
+        <Text text="{poList>description}" />
+        <!-- <ObjectStatus text="{poList>status}" state="{= ${poList>status} === 'approved' ? 'Success' : 'Error' }"/> -->
+        <Text  text="{poList>status}" >
+        <customData>
+    <core:CustomData
+      key="styleClass"
+      value="{
+        path: 'poList>status',
+        formatter: '.formatter.statusClassFormatter'
+      }"
+      writeToDom="true" />
+  </customData>
+        </Text>
+       <Button icon="sap-icon://delete" press="deleteProcessedOrder"/>
+      </cells>
+    </ColumnListItem>
+  </items>
+</Table>
+</Panel>
+
+</VBox>
+
+	</HBox>
+	</Page>
+</mvc:View>

@@ -1,0 +1,48 @@
+###
+GET http://localhost:4004/user/Roles
+###
+DELETE http://localhost:4004/user/Roles('5a1ce165-eb43-49d2-977b-7319dea37824')
+
+### inserting roles
+
+POST http://localhost:4004/user/Roles
+Content-Type: application/json
+
+{
+    "name":"approver"
+}
+
+###
+POST http://localhost:4004/user/Users
+Content-Type: application/json
+
+  {
+      "ID": "f973bbf1-1651-4417-8f27-3aa9057c9671",
+      "username": "Creator",
+      "emailId": "creator@gmail.com",
+      "password": "TestPass1@",
+      "phoneNumber": "9876543210",
+      "role_ID": "2"
+    }
+
+### get user
+
+GET http://localhost:4004/user/Users
+
+### login
+POST http://localhost:4004/user/login
+Content-Type: application/json
+
+{
+    "email":"admin@gmail.com",
+    "password":"TestPass1@"
+}
+
+###
+GET http://localhost:4004/user/Roles
+
+###
+
+GET http://localhost:4004/user/Users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJRCI6IjAwZmY0MGU2LWFiNTktNGQ4My1iMTE5LTgxNjg3OWNjYjdkNCIsInJvbGVfSUQiOiIxIiwicm9sZXMiOlsiYWRtaW4iXSwiaWF0IjoxNzY2ODE3ODU4LCJleHAiOjE3NjY4MjUwNTh9.HJDCT32rIg_1YG9u0IopbDwGsTUshpuB_Fmx1BaBJLc
+Content-Type: application/json

@@ -1,0 +1,25 @@
+/* Enter your custom styles here */
+
+.loginForm{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+}
+
+span[data-styleclass="statusApproved"]{
+    text-transform:capitalize;
+    color:green;
+    font-weight: bold;
+}
+span[data-styleclass="statusRejected"]{
+    text-transform:capitalize;
+    color:red;
+    font-weight: bold;
+}
+span[data-styleclass="statusPending"]{
+    text-transform:capitalize;
+    color:blue;
+    font-weight: bold;
+}
+
